@@ -9,6 +9,7 @@ on:
     branches: [ main ]
     paths:
       - "custom/icloudx/iCloudx.py"
+      - "custom/icloudx/iCloudx.ico"
       - ".github/workflows/build-icloudx-ui-win.yml"
 
 permissions:
@@ -33,6 +34,7 @@ jobs:
       - name: Sanity-check the source
         run: |
           python -m py_compile custom/icloudx/iCloudx.py
+          test -f custom/icloudx/iCloudx.ico
           grep -n "iCloudpd-Win.exe" custom/icloudx/iCloudx.py
           grep -n "live-photo-mov-filename-policy" custom/icloudx/iCloudx.py
 
@@ -47,6 +49,7 @@ jobs:
           python -m PyInstaller --noconfirm \
             --workpath build/icloudx-ui-work --distpath build/icloudx-ui-dist \
             --windowed --onefile --name "iCloudx" \
+            --icon custom/icloudx/iCloudx.ico \
             custom/icloudx/iCloudx.py
           ls -la build/icloudx-ui-dist
 
@@ -94,5 +97,5 @@ jobs:
           TAG="icloudx-ui-win-${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" \
             --title "iCloudx UI Windows - build ${GITHUB_RUN_NUMBER}" \
-            --notes "iCloudx Material UI 启动器（Windows x64，单文件 exe）。主程序 iCloudpd-Win.exe 不内嵌，放到 exe 同级目录即可，可随时替换版本。" \
+            --notes "iCloudx 极简原生 ttk 启动器（Windows x64，单文件 exe，已内置应用图标）。主程序 iCloudpd-Win.exe 不内嵌，放到 exe 同级目录即可，可随时替换版本。" \
             iCloudx.exe iCloudx.exe.sha256 README.txt
